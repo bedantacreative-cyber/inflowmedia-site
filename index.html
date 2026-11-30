@@ -2,161 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/favicon.svg">
-<meta name="theme-color" content="#010207">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="apple-touch-icon" href="/mark.svg">
+<meta name="theme-color" content="#2B62D3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inflow Media House | Content Infrastructure for Operators in Tech and Venture</title>
-<meta name="description" content="Content infrastructure for operators in tech and venture. We run the full pipeline, from production through distribution.">
+<meta name="description" content="Launch films, founder-led content and podcast systems for founders, funds and startups. We run the full pipeline, from production through distribution.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="explore.css">
 <style>
-/* === HOMEPAGE === */
+/* === HOME: one full-screen sky, then a short footer (like a business card) === */
+body{background:#060914}
+body::after{display:none}
 
-/* Hero: deep space, a real-time 3D rocket (hero3d.js). The CSS sky shows until WebGL is ready. */
-.hx{position:relative;min-height:100vh;min-height:100svh;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:130px max(24px,calc((100% - 1180px)/2)) 0;background:
-  radial-gradient(ellipse 45% 40% at 78% 30%,rgba(60,70,160,.22),transparent 70%),
-  radial-gradient(ellipse 90% 35% at 40% 118%,rgba(50,110,230,.28),transparent 70%),
-  #010207}
-#heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.8s var(--ease)}
-.hx.gl-on #heroGL{opacity:1}
+.hx{position:relative;height:100vh;height:100svh;min-height:560px;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:120px max(24px,calc((100% - 1180px)/2)) 0;background:
+  radial-gradient(ellipse 80% 20% at 70% 100%,#2E4614,transparent 70%),
+  radial-gradient(ellipse 70% 26% at 70% 78%,rgba(255,206,150,.55),transparent 70%),
+  linear-gradient(180deg,#2B62D3 0%,#5F92E8 50%,#BCD5F6 76%,#3E5A1C 100%)}
 .hx::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(90deg,rgba(1,2,7,.72),rgba(1,2,7,.3) 42%,transparent 62%),
-  linear-gradient(180deg,rgba(1,2,7,.5),transparent 18%,transparent 78%,rgba(1,2,7,.85))}
-.hx-in{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
-.hx-copy{display:flex;flex-direction:column;align-items:flex-start}
-.hx .hero-ttl{font-family:var(--ff-d);font-weight:600;font-size:clamp(32px,3.4vw,50px);line-height:1.08;letter-spacing:-.035em;color:#fff;opacity:0;animation:fup .9s var(--ease) forwards .15s}
+  linear-gradient(90deg,rgba(14,40,110,.34),rgba(14,40,110,.1) 45%,transparent 62%),
+  linear-gradient(180deg,rgba(14,40,110,.22),transparent 20%,transparent 72%,rgba(6,9,20,.75))}
+.hx-in{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;pointer-events:none}
+.hx-copy{display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
+.hx .hero-ttl{font-family:var(--ff-d);font-weight:600;font-size:clamp(32px,3.4vw,50px);line-height:1.08;letter-spacing:-.035em;color:#fff;text-shadow:0 2px 30px rgba(14,40,110,.3);opacity:0;animation:fup .9s var(--ease) forwards .15s}
 .hx .hero-ttl .l1{display:block;white-space:nowrap}
-.hx .hero-ttl .l2{display:block;white-space:nowrap;background:linear-gradient(90deg,#DCE6FF,#8FAEFF 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hx .h-sub{margin:22px 0 0;max-width:470px;color:rgba(255,255,255,.74);text-align:left}
+.hx .hero-ttl .l2{display:block;white-space:nowrap;font-family:var(--ff-s);font-style:italic;font-weight:400;font-size:1.2em;letter-spacing:-.01em;line-height:1.05;color:#FFE4BD}
+.hx .h-sub{margin:22px 0 0;max-width:470px;color:rgba(255,255,255,.88);text-align:left;text-shadow:0 1px 16px rgba(14,40,110,.35)}
 .hx .h-ctas{justify-content:flex-start;margin-top:32px}
-.hx .btn-p{background:#fff;color:#141414;border-color:#fff}
-.hx .btn-p::after{background-color:rgba(10,10,10,.08);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
-.hx .btn-p:hover{background:#E8EEFF}
-.hx .btn-p:hover::after{background-color:#A9C0FF}
-.hx .btn-g{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(255,255,255,.22);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.hx .btn-g:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.hx .btn-p{background:#fff;color:var(--fg);border-color:#fff}
+.hx .btn-p::after{background-color:rgba(14,22,40,.08);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1628' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.hx .btn-p:hover{background:#FFF4E6}
+.hx .btn-p:hover::after{background-color:var(--amb)}
+.hx .btn-g{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hx .btn-g:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.hx-visual{width:min(38vw,500px,62svh);aspect-ratio:1;margin:-40px -20px -40px 0}
 
-/* Empty slot: hero3d.js frames the rocket inside it */
-.hx-visual{width:min(38vw,500px);aspect-ratio:1;margin:-40px -20px -40px 0}
+/* Client logos drifting past along the bottom of the hero */
+.mq{position:relative;z-index:2;margin:0 calc(-1 * max(24px,(100vw - 1180px)/2));padding:22px 0 26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-g{display:flex;align-items:center;gap:56px;padding-right:56px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.co{display:inline-flex;align-items:center;gap:8px;color:#fff;white-space:nowrap;font:600 20px/1 var(--ff-d);letter-spacing:-.02em;opacity:.9}
+.co small{font:500 11.5px/1 var(--ff-b);letter-spacing:0;color:rgba(255,255,255,.6)}
+.co img{display:block;width:auto;filter:brightness(0) invert(1)}
+.co .at{height:19px}
+.co .lr{height:30px;margin:-4px -6px}
+.co .ba{height:22px}
+.co-am svg{width:20px;height:20px;fill:#fff}
+.co-am b{font:500 18px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:-.02em}
+.co-ba b{font:600 19px/1 'Geist','Inter',system-ui,sans-serif;letter-spacing:-.02em}
+.co-yc svg{width:26px;height:26px;border-radius:5px}
 
-/* Trusted by (bottom of hero) */
-.hx-trust{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px;padding:26px 0 32px;margin-top:36px;border-top:1px solid rgba(255,255,255,.09)}
-.hx-trust p{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.55)}
-.yc{display:inline-flex;align-items:center;gap:9px}
-.yc svg{width:30px;height:30px;border-radius:5px}
-.yc span{font-family:var(--ff-d);font-weight:600;font-size:22px;letter-spacing:-.025em;color:#fff}
-.hx-cos{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 34px;margin-top:10px}
-.hx-co{font-family:var(--ff-d);font-weight:600;font-size:20px;letter-spacing:-.02em;color:rgba(255,255,255,.78);white-space:nowrap}
-.hx-co small{font-family:var(--ff-b);font-weight:500;font-size:11.5px;letter-spacing:0;color:rgba(255,255,255,.45);margin-left:7px}
-
-/* Stats: bare numbers, no boxes */
-.stats-sec{padding-top:88px;padding-bottom:88px}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:0 auto}
-.stat{text-align:center;padding:8px 24px}
-.stat + .stat{border-left:1px solid var(--bdr2)}
-.stat .s-n{font-size:clamp(44px,5.4vw,76px)}
-.stat .s-l{margin-top:10px}
-
-/* Short-form videos */
-.marquee-track{display:grid;grid-template-columns:repeat(3,260px);justify-content:center;gap:32px}
-.sf-card{aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#EDECEA;position:relative;outline:6px solid #fff;box-shadow:0 0 0 7px var(--bdr),0 24px 48px -24px rgba(0,0,0,.28);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.sf-card:hover{transform:translateY(-4px);box-shadow:0 0 0 7px var(--bdr2),0 32px 60px -26px rgba(0,0,0,.34)}
-.sf-card iframe{width:100%;height:100%;border:none;display:block}
-.sf-card wistia-player{width:100%;height:100%;display:block}
-
-/* Problems: four compact tiles */
-.prob-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.prob{background:var(--sur);border:1px solid var(--bdr);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--sh);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.prob:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
-.prob-t{font-family:var(--ff-d);font-weight:600;font-size:17px;letter-spacing:-.015em;line-height:1.35;color:var(--fg)}
-.solve{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 24px;margin-top:44px}
-.solve-t{font-family:var(--ff-d);font-weight:600;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.025em;color:var(--fg)}
-
-/* One story, everywhere: orbit */
-.mech-sec{overflow:hidden}
-.mech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.mech-stage{display:flex;align-items:center;justify-content:center;min-width:0;background:radial-gradient(circle at center,rgba(168,130,62,.12),transparent 62%)}
-.orb-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:50%;background:linear-gradient(145deg,#EBD3A0,#C9A35C);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;box-shadow:0 0 0 8px rgba(255,255,255,.9),0 0 0 9px rgba(168,130,62,.25),0 24px 60px -10px rgba(168,130,62,.55)}
-.orb-core b{font-family:var(--ff-d);font-weight:600;font-size:48px;letter-spacing:-.04em;color:#2B2110;line-height:1}
-.orb-core span{font-size:9px;font-weight:600;color:#3D2F16;letter-spacing:.1em;text-transform:uppercase}
-.orb-node{position:absolute;width:86px;height:86px;border-radius:50%;background:#fff;border:1px solid rgba(168,130,62,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:4;box-shadow:0 12px 28px -14px rgba(0,0,0,.22)}
-.orb-node span{font-size:8px;font-weight:600;color:var(--fg2);letter-spacing:.02em;text-align:center;text-transform:uppercase;line-height:1.3}
-.mech-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-
-/* Launch showcase: bento */
-.launch-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.lv{position:relative;border-radius:var(--r);overflow:hidden;background:#EDECEA;aspect-ratio:16/9;outline:5px solid #fff;box-shadow:0 0 0 6px var(--bdr),0 22px 44px -24px rgba(0,0,0,.28);transition:transform .5s var(--ease)}
-.lv:hover{transform:translateY(-3px)}
-.lv iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:block}
-.lv.big{grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
-.lv.sm{grid-column:span 2}
-.lv.half{grid-column:span 3}
-.lv-tag{position:absolute;left:12px;top:12px;z-index:2;font-size:11.5px;font-weight:600;color:var(--fg);background:rgba(255,255,255,.92);border-radius:999px;padding:4px 11px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.center-cta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px}
-
-/* The goal */
-.goal{text-align:center}
-.goal-txt{max-width:920px;margin:0 auto;font-family:var(--ff-d);font-weight:500;font-size:clamp(28px,3.8vw,50px);line-height:1.18;letter-spacing:-.035em;color:var(--fg)}
-.goal-txt .g{color:var(--fg3)}
-.goal-txt .hi{color:var(--acc);background:linear-gradient(transparent 72%,rgba(201,163,92,.22) 72%);padding:0 .08em}
-
-/* FAQ */
-.faq-2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
-.faq-side{position:sticky;top:120px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+/* Footer: brand, services, clients, contact */
+.ft2{position:relative;display:block;min-height:0;overflow:visible;color:#fff;background:
+  radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 78% 38%,rgba(255,255,255,.35),transparent),
+  radial-gradient(1px 1px at 44% 64%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 90% 80%,rgba(255,255,255,.35),transparent),#060914;
+  padding:64px max(24px,calc((100% - 1180px)/2)) 28px}
+.ft2-g{display:grid;grid-template-columns:1.5fr .9fr 1.3fr .8fr;gap:40px}
+.ft2-brand a.lg{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:600 34px/1 var(--ff-d);letter-spacing:-.035em}
+.ft2-brand a.lg span{color:var(--amb)}
+.ft2-brand .mk{height:22px}
+.ft2-brand p{margin-top:14px;font-size:14px;line-height:1.65;color:rgba(255,255,255,.62)}
+.ft2-brand a.em{display:inline-block;margin-top:12px;font-size:14px;color:rgba(255,255,255,.85);text-decoration:none}
+.ft2-brand a.em:hover{color:#fff}
+.ft2 h4{font:500 13px/1 var(--ff-b);color:#fff;margin-bottom:18px}
+.ft2 ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft2 ul.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.ft2 li a{color:rgba(255,255,255,.58);text-decoration:none;font-size:14px;transition:color .2s}
+.ft2 li a:hover{color:#fff}
+.ft2 li a[target]::after{content:' ↗';font-size:12px}
+.ft2-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.45)}
 
 @media(max-width:900px){
-  .hx{min-height:auto;padding:110px 20px 0}
-  .hx-in{grid-template-columns:1fr;gap:26px}
-  .hx-visual{order:-1;width:100%;aspect-ratio:auto;height:min(64vw,300px);margin:0}
-  .hx::after{background:linear-gradient(180deg,rgba(1,2,7,.35),transparent 20%,rgba(1,2,7,.55) 55%,rgba(1,2,7,.85))}
-  .hx .hero-ttl{font-size:clamp(30px,7.6vw,44px)}
+  .hx{padding:96px 20px 0}
+  .hx-in{grid-template-columns:1fr;gap:14px;align-content:start}
+  .hx-visual{order:-1;width:100%;aspect-ratio:auto;height:30svh;margin:0}
+  .hx::after{background:linear-gradient(180deg,rgba(14,40,110,.25),transparent 22%,transparent 55%,rgba(14,40,110,.35) 72%,rgba(6,9,20,.8))}
+  .hx .hero-ttl{font-size:clamp(26px,7vw,40px)}
   .hx .hero-ttl .l1,.hx .hero-ttl .l2{white-space:normal}
-  .hx-trust{margin-top:44px}
-  .stats-sec{padding-top:64px;padding-bottom:64px}
-  .stat{padding:8px 10px}
-  .marquee-track{grid-template-columns:repeat(3,180px);gap:20px}
-  .prob-row{grid-template-columns:1fr 1fr}
-  .mech{grid-template-columns:minmax(0,1fr);gap:24px}
-  #orbitWheel{transform:scale(.6) !important;margin:-90px 0 !important}
-  .launch-grid{grid-template-columns:1fr 1fr;gap:14px}
-  .lv.big{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}
-  .lv.sm,.lv.half{grid-column:span 1}
-  .faq-2{grid-template-columns:1fr;gap:28px}
-  .faq-side{position:static}
+  .hx .h-sub{font-size:15px;margin-top:12px}
+  .hx .h-ctas{margin-top:18px}
+  .mq{margin:0 -20px;padding:16px 0 20px}
+  .mq-g{gap:36px;padding-right:36px}
+  .co small{display:none}
+  .ft2-g{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .ft2-brand{grid-column:1/-1}
 }
-@media(max-width:560px){
-  .stat-row{grid-template-columns:1fr;gap:28px}
-  .stat + .stat{border-left:none;border-top:1px solid var(--bdr);padding-top:28px}
-  .marquee-track{grid-template-columns:repeat(3,105px);gap:12px}
-  .sf-card{outline-width:3px;box-shadow:0 0 0 4px var(--bdr),0 16px 32px -18px rgba(0,0,0,.28)}
-  .prob-row{grid-template-columns:1fr}
-  .launch-grid{grid-template-columns:1fr}
-  .lv{outline-width:3px;box-shadow:0 0 0 4px var(--bdr),0 16px 32px -18px rgba(0,0,0,.28)}
-}
+@media(max-height:640px) and (min-width:901px){.hx .h-sub{display:none}}
 </style>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="preconnect" href="https://fast.wistia.net">
 </head>
 <body>
 
 <nav id="nav" class="on-dark">
-  <a href="/" class="n-logo">INFLOW<span>.</span></a>
+  <a href="#" class="n-logo" aria-label="Inflow Media House"><svg class="mk" viewBox="0 0 842 359" aria-hidden="true"><defs><mask id="mkNav" maskUnits="userSpaceOnUse" x="-20" y="-80" width="900" height="520"><rect x="-20" y="-80" width="900" height="520" fill="#fff"/><circle cx="448" cy="-61" r="91"/><circle cx="635.5" cy="-61" r="91"/><circle cx="192" cy="420" r="91"/></mask></defs><g mask="url(#mkNav)"><polygon points="290,0 467.3,0 177.3,359 0,359"/><polygon points="477.3,0 654.7,0 364.7,359 187.3,359"/><polygon points="664.7,0 842,0 552,359 374.7,359"/></g></svg>INFLOW<span>.</span></a>
   <ul class="n-links">
-    <li><a href="/services">Services</a></li>
-    <li><a href="/work">Work</a></li>
-  <li><a href="/launch">Launch Videos</a></li>
+    <li><a href="#explore">Services</a></li>
+    <li><a href="#clients">Clients</a></li>
   </ul>
   <a href="https://cal.com/inflowmediahouse/30min" class="n-cta">Book a Call</a>
 </nav>
 
-<!-- HERO: deep space. A real-time 3D rocket renders into #heroGL (see hero3d.js).
-     ✏️ ADD LOGOS: drop more logos inside .hx-trust (keep them ~30px tall) -->
-<section class="hx">
-  <canvas id="heroGL" aria-hidden="true"></canvas>
+<!-- HOME: an open sky over a grassy hill. The retro computer on top plays Inflow's own channels (see sky3d.js). -->
+<main class="hx" data-sky="day">
   <div class="hx-in">
     <div class="hx-copy">
       <h1 class="hero-ttl">
@@ -166,335 +121,311 @@
       <p class="h-sub">We run the full pipeline, from production through distribution, so what you make actually reaches the people worth reaching.</p>
       <div class="h-ctas">
         <a href="https://cal.com/inflowmediahouse/30min" class="btn-p">Book a Call</a>
-        <a href="/work" class="btn-g">See Our Work</a>
       </div>
     </div>
-    <div class="hx-visual" aria-hidden="true"></div>
+    <div class="hx-visual" data-sky-slot aria-hidden="true"></div>
   </div>
-  <div class="hx-trust">
-    <p>Trusted by startups backed by</p>
-    <span class="yc" role="img" aria-label="Y Combinator">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#FB651E"/><path d="M9.3 7.5h3.1l3.6 7.1 3.6-7.1h3.1l-5.2 9.8v7.2h-3v-7.2z" fill="#fff"/></svg>
-      <span>Combinator</span>
-    </span>
-    <div class="hx-cos" aria-label="Companies we work with">
-      <span class="hx-co">AnswerThis<small>YC S25</small></span>
-      <span class="hx-co">antimattr.<small>YC F26</small></span>
-      <span class="hx-co">ByteAsk<small>YC F26</small></span>
-      <span class="hx-co">Limrun<small>YC S26</small></span>
-      <span class="hx-co">Verithrive</span>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section class="sec stats-sec" id="results">
-  <div class="stat-row">
-    <div class="stat rv">
-      <div class="s-n"><span class="cnt" data-t="200">0</span>M<span class="ac">+</span></div>
-      <div class="s-l">Views Generated</div>
-    </div>
-    <div class="stat rv" style="transition-delay:.1s">
-      <div class="s-n"><span class="cnt" data-t="3000">0</span><span class="ac">+</span></div>
-      <div class="s-l">Videos Created</div>
-    </div>
-    <div class="stat rv" style="transition-delay:.2s">
-      <div class="s-n"><span class="cnt" data-t="3">0</span><span class="ac">+</span></div>
-      <div class="s-l">Years in Brand Building</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTENT THAT CONVERTS
-     ✏️ ADD VIDEOS: paste a .sf-card block inside .marquee-track -->
-<section class="sec alt">
-  <div class="sec-hd">
-    <h2 class="s-ttl rv">Content That <span class="ol">Converts</span></h2>
-  </div>
-  <div class="marquee-track">
-    <div class="sf-card">
-      <iframe src="https://play.gumlet.io/embed/6a8c48cfc427de134538d38b?embed_platform=gumlet" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="sf-card">
-      <iframe src="https://play.gumlet.io/embed/6a8c444ec427de134538b74b?embed_platform=gumlet" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="sf-card">
-      <iframe src="https://play.gumlet.io/embed/6a8c444e28f2c759010f3f94?embed_platform=gumlet" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="sf-card" style="grid-column:1/-1;aspect-ratio:16/9">
-      <iframe src="https://play.gumlet.io/embed/6a8c444eb6df33640456c965?embed_platform=gumlet" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
-    <!-- ✏️ ADD MORE: paste new .sf-card blocks here -->
-  </div>
-</section>
-
-<!-- PROBLEMS WE SOLVE -->
-<section class="sec">
-  <div class="sec-hd">
-    <h2 class="s-ttl rv">You're Building The <span class="hi">Product.</span><br>We Build The <span class="hi">Story.</span></h2>
-  </div>
-  <div class="prob-row">
-    <div class="prob rv">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-2.2 3.1M6.6 6.6C3.8 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div>
-      <div class="prob-t">Great work nobody outside your cap table sees</div>
-    </div>
-    <div class="prob rv" style="transition-delay:.06s">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></div>
-      <div class="prob-t">One shot at launch, no team to produce it</div>
-    </div>
-    <div class="prob rv" style="transition-delay:.12s">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg></div>
-      <div class="prob-t">Investor-grade storytelling, not another Canva deck</div>
-    </div>
-    <div class="prob rv" style="transition-delay:.18s">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
-      <div class="prob-t">Every hour on content is an hour off the product</div>
-    </div>
-  </div>
-  <div class="solve rv">
-    <div class="solve-t">We solve all four. Done for you.</div>
-    <a href="https://cal.com/inflowmediahouse/30min" class="btn-p">Book a Call</a>
-  </div>
-</section>
-
-<!-- WHAT WE DO -->
-<section class="sec alt" id="services">
-  <div class="sec-hd">
-    <h2 class="s-ttl rv">What We <span class="ol">Build</span> For You.</h2>
-  </div>
-  <div class="tier-grid">
-    <div class="tier-card rv">
-      <div class="tv" aria-hidden="true"><div class="tv-post"><i class="av"></i><b></b><b class="s"></b><span class="pl li">in</span></div><div class="tv-post"><i class="av"></i><b></b><b class="s"></b><span class="pl x">X</span></div><div class="tv-post"><i class="av"></i><b></b><b class="s"></b><span class="pl yt"></span></div></div>
-      <h3 class="tier-ttl">Founder-Led Content System and Distribution</h3>
-      <p class="tier-for">Become the recognisable voice in your space.</p>
-      <a href="/founders" class="btn-g">Explore Service</a>
-    </div>
-    <div class="tier-card rv" style="transition-delay:.1s">
-      <div class="tv tv-pod" aria-hidden="true"><span class="tv-chip">30+ clips / month</span><div class="wave"><i style="--h:0.35;--d:0.00"></i><i style="--h:0.6;--d:0.09"></i><i style="--h:0.9;--d:0.18"></i><i style="--h:0.5;--d:0.27"></i><i style="--h:0.75;--d:0.36"></i><i style="--h:1;--d:0.45"></i><i style="--h:0.55;--d:0.54"></i><i style="--h:0.8;--d:0.63"></i><i style="--h:0.4;--d:0.72"></i><i style="--h:0.95;--d:0.81"></i><i style="--h:0.65;--d:0.90"></i><i style="--h:0.45;--d:0.99"></i><i style="--h:0.85;--d:1.08"></i><i style="--h:0.5;--d:1.17"></i><i style="--h:0.7;--d:1.26"></i><i style="--h:0.3;--d:1.35"></i></div><span class="tv-arrow"></span><div class="clips"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i></div></div>
-      <h3 class="tier-ttl">Podcast System and Distribution for VCs and GPs</h3>
-      <p class="tier-for">Every episode becomes a full content engine.</p>
-      <a href="/podcast" class="btn-g">Explore Service</a>
-    </div>
-    <div class="tier-card rv" style="transition-delay:.2s">
-      <div class="tv tv-launch" aria-hidden="true"><div class="player"><div class="scr"><span class="tag">LAUNCH DAY</span><span class="play"></span></div><div class="bar"><i></i></div></div></div>
-      <h3 class="tier-ttl">Product Launch Films and Motion Graphics</h3>
-      <p class="tier-for">Launch videos built to actually convert.</p>
-      <a href="/launch" class="btn-g">Explore Service</a>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="sec">
-  <div class="sec-hd">
-    <h2 class="s-ttl rv">One Pipeline. <span class="ol">Every Step Handled.</span></h2>
-  </div>
-  <div class="steps">
-    <div class="step rv">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-      <div class="step-n">01</div>
-      <div class="step-t">Strategy</div>
-      <div class="step-d">Pillars and narrative, before any script.</div>
-    </div>
-    <div class="step rv" style="transition-delay:.08s">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
-      <div class="step-n">02</div>
-      <div class="step-t">Scripting</div>
-      <div class="step-d">Written in your voice, every piece.</div>
-    </div>
-    <div class="step rv" style="transition-delay:.16s">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg></div>
-      <div class="step-n">03</div>
-      <div class="step-t">Production</div>
-      <div class="step-d">You record. We edit, caption, and polish.</div>
-    </div>
-    <div class="step rv" style="transition-delay:.24s">
-      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div>
-      <div class="step-n">04</div>
-      <div class="step-t">Distribution</div>
-      <div class="step-d">Published everywhere that matters.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ONE STORY, EVERYWHERE -->
-<section class="sec alt mech-sec">
-  <div class="mech">
-    <div class="mech-stage">
-      <div id="orbitWheel" style="position:relative;width:460px;height:460px;opacity:0;transform:rotate(-120deg) scale(0.8);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)">
-        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 460 460" aria-hidden="true">
-          <circle cx="230" cy="230" r="200" fill="none" stroke="rgba(168,130,62,.35)" stroke-width="1" stroke-dasharray="6 12"/>
-          <circle cx="230" cy="230" r="130" fill="none" stroke="rgba(168,130,62,.22)" stroke-width="1" stroke-dasharray="4 10"/>
-        </svg>
-        <div class="orb-core"><b>1</b><span>Recording</span></div>
-        <div class="orb-node" style="top:calc(50% - 200px - 43px);left:calc(50% - 43px)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#ig1)" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="url(#ig1)" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#bc1888"/><defs><linearGradient id="ig1" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs></svg>
-          <span>Instagram<br>Reels</span>
-        </div>
-        <div class="orb-node" style="top:calc(50% - 100px - 43px);left:calc(50% + 173px - 43px)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#141414" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-6.33 6.33 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
-          <span>TikTok</span>
-        </div>
-        <div class="orb-node" style="top:calc(50% + 100px - 43px);left:calc(50% + 173px - 43px)">
-          <svg width="22" height="16" viewBox="0 0 24 17" fill="#FF0000" aria-hidden="true"><path d="M23.5 2.5S23.2.7 22.4 0C21.4-1 20.3-.9 19.8-.9 16.5-1.1 12-1.1 12-1.1s-4.5 0-7.8.2C3.7-.9 2.6-1 1.6 0 .8.7.5 2.5.5 2.5S.2 4.6.2 6.7v2C.2 10.8.5 12.9.5 12.9s.3 1.8 1.1 2.5c1 1 2.4.9 3 1C6.7 16.6 12 16.7 12 16.7s4.5 0 7.8-.2c.5-.1 1.6 0 2.6-1 .8-.7 1.1-2.5 1.1-2.5s.3-2.1.3-4.2v-2C23.8 4.6 23.5 2.5 23.5 2.5zM9.7 11.5V5.2l6.6 3.2-6.6 3.1z"/></svg>
-          <span>YouTube<br>Shorts</span>
-        </div>
-        <div class="orb-node" style="top:calc(50% + 200px - 43px);left:calc(50% - 43px)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          <span>LinkedIn</span>
-        </div>
-        <div class="orb-node" style="top:calc(50% + 100px - 43px);left:calc(50% - 173px - 43px)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#141414" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.622 5.905-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          <span>X / Twitter</span>
-        </div>
-        <div class="orb-node" style="top:calc(50% - 100px - 43px);left:calc(50% - 173px - 43px)">
-          <svg width="22" height="16" viewBox="0 0 24 17" fill="#FF0000" aria-hidden="true"><path d="M23.5 2.5S23.2.7 22.4 0C21.4-1 20.3-.9 19.8-.9 16.5-1.1 12-1.1 12-1.1s-4.5 0-7.8.2C3.7-.9 2.6-1 1.6 0 .8.7.5 2.5.5 2.5S.2 4.6.2 6.7v2C.2 10.8.5 12.9.5 12.9s.3 1.8 1.1 2.5c1 1 2.4.9 3 1C6.7 16.6 12 16.7 12 16.7s4.5 0 7.8-.2c.5-.1 1.6 0 2.6-1 .8-.7 1.1-2.5 1.1-2.5s.3-2.1.3-4.2v-2C23.8 4.6 23.5 2.5 23.5 2.5zM9.7 11.5V5.2l6.6 3.2-6.6 3.1z"/></svg>
-          <span>YouTube<br>Long-Form</span>
-        </div>
+  <!-- ✏️ ADD A LOGO: add it to BOTH .mq-g groups (the second copy makes the loop seamless) -->
+  <div class="mq" aria-label="Startups we work with">
+    <div class="mq-t">
+      <div class="mq-g">
+        <span class="co co-yc" role="img" aria-label="Backed by Y Combinator"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#FB651E"/><path d="M9.3 7.5h3.1l3.6 7.1 3.6-7.1h3.1l-5.2 9.8v7.2h-3v-7.2z" fill="#fff"/></svg>Combinator</span>
+        <span class="co"><img class="at" src="logos/answerthis.svg" alt="AnswerThis" width="150" height="20"><small>YC S25</small></span>
+        <span class="co co-am" role="img" aria-label="antimattr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5v15h14.5z"/></svg><b>antimattr</b><small>YC F26</small></span>
+        <span class="co co-ba" role="img" aria-label="ByteAsk"><img class="ba" src="logos/byteask.svg" alt="" width="17" height="22"><b>ByteAsk</b><small>YC F26</small></span>
+        <span class="co"><img class="lr" src="logos/limrun.svg" alt="Limrun" width="76" height="30"><small>YC S26</small></span>
+        <span class="co">Verithrive</span>
+      </div>
+      <div class="mq-g" aria-hidden="true">
+        <span class="co co-yc"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#FB651E"/><path d="M9.3 7.5h3.1l3.6 7.1 3.6-7.1h3.1l-5.2 9.8v7.2h-3v-7.2z" fill="#fff"/></svg>Combinator</span>
+        <span class="co"><img class="at" src="logos/answerthis.svg" alt="" width="150" height="20"><small>YC S25</small></span>
+        <span class="co co-am"><svg viewBox="0 0 24 24"><path d="M5 4.5v15h14.5z"/></svg><b>antimattr</b><small>YC F26</small></span>
+        <span class="co co-ba"><img class="ba" src="logos/byteask.svg" alt="" width="17" height="22"><b>ByteAsk</b><small>YC F26</small></span>
+        <span class="co"><img class="lr" src="logos/limrun.svg" alt="" width="76" height="30"><small>YC S26</small></span>
+        <span class="co">Verithrive</span>
       </div>
     </div>
-    <div class="mech-copy">
-      <h2 class="s-ttl">One Story, <span class="hi">Everywhere.</span></h2>
-      <p class="s-sub">One recording becomes weeks of content across six platforms.</p>
-    </div>
   </div>
-</section>
+</main>
 
-<!-- LAUNCH FILMS
-     ✏️ ADD A LAUNCH VIDEO: copy a .lv block (class "sm" or "half") -->
-<section class="sec" id="launch">
-  <div class="sec-hd">
-    <h2 class="s-ttl rv">Great products deserve <span class="hi">a bigger story.</span></h2>
-  </div>
-  <div class="launch-grid">
-    <div class="lv big rv">
-      <span class="lv-tag">SaaS Launch Video</span>
-      <iframe src="https://fast.wistia.net/embed/iframe/737zf4a5ue?silentAutoPlay=false&playbar=false&controlsVisibleOnLoad=false&fullscreenButton=true&autoPlay=false&endVideoBehavior=reset&wmode=transparent&plugin[requireEmail]=false&chromeless=false&doNotTrack=false&playerColor=141414" title="SaaS launch video" allow="fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="lv sm rv" style="transition-delay:.08s">
-      <span class="lv-tag">Product Demo</span>
-      <iframe src="https://fast.wistia.net/embed/iframe/16o66aqxfu?silentAutoPlay=false&playbar=false&controlsVisibleOnLoad=false&fullscreenButton=true&autoPlay=false&endVideoBehavior=reset&wmode=transparent&plugin[requireEmail]=false&chromeless=false&doNotTrack=false&playerColor=141414" title="Product demo" allow="fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="lv sm rv" style="transition-delay:.16s">
-      <span class="lv-tag">Motion Graphics</span>
-      <iframe src="https://fast.wistia.net/embed/iframe/crcr81oeg6?silentAutoPlay=false&playbar=false&controlsVisibleOnLoad=false&fullscreenButton=true&autoPlay=false&endVideoBehavior=reset&wmode=transparent&plugin[requireEmail]=false&chromeless=false&doNotTrack=false&playerColor=141414" title="Motion graphics" allow="fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="lv half rv">
-      <span class="lv-tag">SaaS Explainer</span>
-      <iframe src="https://fast.wistia.net/embed/iframe/x8kxs06p0s?silentAutoPlay=false&playbar=false&controlsVisibleOnLoad=false&fullscreenButton=true&autoPlay=false&endVideoBehavior=reset&wmode=transparent&plugin[requireEmail]=false&chromeless=false&doNotTrack=false&playerColor=141414" title="SaaS explainer" allow="fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="lv half rv" style="transition-delay:.08s">
-      <span class="lv-tag">Product Video</span>
-      <iframe src="https://fast.wistia.net/embed/iframe/d58oohs551?silentAutoPlay=false&playbar=false&controlsVisibleOnLoad=false&fullscreenButton=true&autoPlay=false&endVideoBehavior=reset&wmode=transparent&plugin[requireEmail]=false&chromeless=false&doNotTrack=false&playerColor=141414" title="Product video" allow="fullscreen" allowfullscreen></iframe>
-    </div>
-  </div>
-  <div class="center-cta">
-    <a href="https://cal.com/inflowmediahouse/30min" class="btn-p">Plan Your Launch</a>
-    <a href="/work" class="btn-g">See All Work</a>
-  </div>
-</section>
-
-<!-- THE GOAL -->
-<section class="sec alt goal">
-  <p class="goal-txt rv"><span class="g">We don't want to be your agency.</span> We want to be the media team you <span class="hi">never had to hire.</span></p>
-</section>
-
-<!-- FAQ -->
-<section class="sec">
-  <div class="faq-2">
-    <div class="faq-side">
-      <h2 class="s-ttl rv">Questions, <span class="ol">Answered.</span></h2>
-      <a href="https://cal.com/inflowmediahouse/30min" class="btn-g">Ask Us on a Call</a>
+<footer class="ft2">
+  <div class="ft2-g">
+    <div class="ft2-brand">
+      <a href="#" class="lg"><svg class="mk" viewBox="0 0 842 359" aria-hidden="true"><defs><mask id="mkFt" maskUnits="userSpaceOnUse" x="-20" y="-80" width="900" height="520"><rect x="-20" y="-80" width="900" height="520" fill="#fff"/><circle cx="448" cy="-61" r="91"/><circle cx="635.5" cy="-61" r="91"/><circle cx="192" cy="420" r="91"/></mask></defs><g mask="url(#mkFt)"><polygon points="290,0 467.3,0 177.3,359 0,359"/><polygon points="477.3,0 654.7,0 364.7,359 187.3,359"/><polygon points="664.7,0 842,0 552,359 374.7,359"/></g></svg>Inflow<span>.</span></a>
+      <p>Content infrastructure for operators in tech and venture.<br>For founders, funds and startups.</p>
+      <a class="em" href="mailto:bedanta@inflowmediahouse.com">bedanta@inflowmediahouse.com</a>
     </div>
     <div>
-      <details class="faq-item" open>
-        <summary>Who is this for?</summary>
-        <p class="faq-a">Founders and startup teams with a launch, a raise, or a story that needs to land. Plus podcasters sitting on unused footage.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do you only work with funded startups?</summary>
-        <p class="faq-a">No. Bootstrapped, pre-seed, or funded. What matters is a story worth telling well.</p>
-      </details>
-      <details class="faq-item">
-        <summary>What's the commitment?</summary>
-        <p class="faq-a">Launch projects are a single sprint. Ongoing content systems run on a 3 month minimum so they have time to compound.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do I need to be on camera?</summary>
-        <p class="faq-a">For founder content, yes. We handle everything around you: scripts, shoots, editing, and distribution.</p>
-      </details>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#launch">Launch films</a></li>
+        <li><a href="#founders">Founder-led content</a></li>
+        <li><a href="#podcast">Podcast systems</a></li>
+      </ul>
     </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-sec" id="contact">
-  <canvas id="ctaCv"></canvas>
-  <div class="cta-in rv">
-    <h2 class="cta-ttl">Ready to Tell a Story Worth Funding?</h2>
-    <p class="cta-sub">One call. We'll show you exactly what it takes.</p>
-    <a href="https://cal.com/inflowmediahouse/30min" class="btn-p">Book a Call</a>
-  </div>
-</section>
-
-<footer>
-  <div class="ft">
     <div>
-      <div class="f-log">INFLOW MEDIA HOUSE<span>.</span></div>
-      <p class="f-tag">Content infrastructure for operators in tech and venture.</p>
+      <h4>Clients</h4>
+      <ul class="two">
+        <li><a href="#clients">AnswerThis</a></li>
+        <li><a href="#clients">antimattr</a></li>
+        <li><a href="#clients">Blackbox AI</a></li>
+        <li><a href="#clients">ByteAsk</a></li>
+        <li><a href="#clients">Limrun</a></li>
+        <li><a href="#clients">Verithrive</a></li>
+        <li><a href="#clients">All clients</a></li>
+      </ul>
     </div>
-    <div class="f-col"><h4>Services</h4><ul>
-      <li><a href="/launch">Launch Videos</a></li>
-      <li><a href="/founders">Founder Content</a></li>
-      <li><a href="/podcast">Podcast Distribution</a></li>
-    </ul></div>
-    <div class="f-col"><h4>Company</h4><ul>
-      <li><a href="/work">Work</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul></div>
-    <div class="f-col"><h4>Connect</h4><ul>
-      <li><a href="https://instagram.com/bedanta.exp" target="_blank">Instagram</a></li>
-      <li><a href="https://x.com/inflowMH" target="_blank">X / Twitter</a></li>
-    </ul></div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://cal.com/inflowmediahouse/30min" target="_blank" rel="noopener">Book a call</a></li>
+        <li><a href="mailto:bedanta@inflowmediahouse.com">Email</a></li>
+        <li><a href="https://www.instagram.com/inflow.mh/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/inflowMH" target="_blank" rel="noopener">X / Twitter</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="fb">
-    <span class="fc">© 2026 Inflow Media House</span>
-    <span class="fc">@bedanta.exp</span>
-  </div>
+  <div class="ft2-b"><span>© 2026 Inflow Media House</span><span>@inflow.mh</span></div>
 </footer>
 
-<script>
-/* Nav: dark glass while over the hero, light after */
-(function(){
-  const nav=document.getElementById('nav'), hero=document.querySelector('.hx');
-  if(!nav||!hero) return;
-  new IntersectionObserver(([e])=>nav.classList.toggle('on-dark',e.isIntersecting),{rootMargin:'0px 0px -92% 0px'}).observe(hero);
-})();
+<!-- ============================================================
+     EXPLORE (explore.js / explore.css): glass panels over the sky
+     ============================================================ -->
+<div class="ov" id="ov" aria-hidden="true" role="dialog" aria-label="Explore Inflow Media House">
+  <div class="ov-bar">
+    <a href="#" class="ov-logo" aria-label="Inflow Media House, back to home"><svg class="mk" viewBox="0 0 842 359" aria-hidden="true"><defs><mask id="mkOv" maskUnits="userSpaceOnUse" x="-20" y="-80" width="900" height="520"><rect x="-20" y="-80" width="900" height="520" fill="#fff"/><circle cx="448" cy="-61" r="91"/><circle cx="635.5" cy="-61" r="91"/><circle cx="192" cy="420" r="91"/></mask></defs><g mask="url(#mkOv)" fill="#fff"><polygon points="290,0 467.3,0 177.3,359 0,359"/><polygon points="477.3,0 654.7,0 364.7,359 187.3,359"/><polygon points="664.7,0 842,0 552,359 374.7,359"/></g></svg>INFLOW<span>.</span></a>
+    <div class="ov-tabs" role="navigation" aria-label="Explore">
+      <a href="#explore" class="ov-tab" data-tab="services">Services</a>
+      <a href="#clients" class="ov-tab" data-tab="clients">Clients</a>
+    </div>
+    <div class="ov-act">
+      <a href="https://cal.com/inflowmediahouse/30min" class="ov-book">Book a Call</a>
+      <button type="button" class="ov-x" aria-label="Close">&times;</button>
+    </div>
+  </div>
 
-/* Orbit wheel: rotate into place when scrolled into view */
-(function(){
-  const wheel = document.getElementById('orbitWheel');
-  if(!wheel) return;
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if(e.isIntersecting){
-        wheel.style.opacity = '1';
-        wheel.style.transform = 'rotate(0deg) scale(1)';
-        obs.unobserve(wheel);
-      }
-    });
-  }, { threshold: 0.25 });
-  obs.observe(wheel);
-})();
+  <div class="ov-scroll">
 
-</script>
+    <!-- SERVICES: point at one and the TV and sky preview it -->
+    <section class="ov-view" data-view="explore" aria-label="Services">
+      <div class="col">
+        <span class="lbl">Services</span>
+        <h1>Three ways <em>to work with us.</em></h1>
+        <p class="lede">One team behind all of them, from the first idea to the final post.</p>
+        <ul class="svc">
+          <li><a href="#launch" style="--c:#FFB070"><span class="n">01</span><span><b>Launch films</b><small>Launch videos and motion graphics, built to convert.</small></span><span class="ar"></span></a></li>
+          <li><a href="#founders" style="--c:#9CC4FF"><span class="n">02</span><span><b>Founder-led content</b><small>Become the recognisable voice in your space.</small></span><span class="ar"></span></a></li>
+          <li><a href="#podcast" style="--c:#CDA8FF"><span class="n">03</span><span><b>Podcast systems</b><small>For VCs and GPs. Every episode, a content engine.</small></span><span class="ar"></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICE 01: LAUNCH FILMS -->
+    <section class="ov-view" data-view="launch" aria-label="Launch films">
+      <div class="col">
+        <a href="#explore" class="back">← All services</a>
+        <span class="lbl">01 · Launch films</span>
+        <h1>Great products deserve <em>a bigger story.</em></h1>
+        <p class="lede">Launch films, product demos and motion graphics, from the first idea to the final export. You bring the product knowledge. We bring the story and the production.</p>
+        <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Plan your launch</a><a href="#" class="btn-o" data-jump="launch-work">See the films</a></div>
+        <div class="proof"><b>100K+</b><span>views on our AnswerThis (YC S25) launch film</span></div>
+
+        <div class="sec2">
+          <span class="lbl">How it works</span>
+          <h2>A clear process. <em>A better final cut.</em></h2>
+          <ol class="steps">
+            <li><i>01</i><div><h3>Get inside the product</h3><p>A walkthrough, your audience, and the one thing people need to understand.</p></div></li>
+            <li><i>02</i><div><h3>Find the story</h3><p>Concept, script and visual direction, agreed before production begins.</p></div></li>
+            <li><i>03</i><div><h3>Bring it to life</h3><p>Design, animation, footage, editing and sound around the approved direction.</p></div></li>
+            <li><i>04</i><div><h3>Ready to launch</h3><p>We review together and deliver the versions your channels need.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="sec2">
+          <span class="lbl">What you get</span>
+          <h2>One story. <em>Every detail considered.</em></h2>
+          <ul class="gets">
+            <li><b>Strategy &amp; concept</b><span>A direction built around what makes you different.</span></li>
+            <li><b>Script &amp; storyboard</b><span>You know what we're making before we make it.</span></li>
+            <li><b>Motion &amp; product visuals</b><span>Interface animation that makes the value tangible.</span></li>
+            <li><b>Footage &amp; production</b><span>Founder footage or a remote recording plan.</span></li>
+            <li><b>Edit &amp; sound</b><span>Pacing, music, sound design and finishing.</span></li>
+            <li><b>Launch-ready versions</b><span>Your main film plus cutdowns and aspect ratios.</span></li>
+          </ul>
+          <p class="note">What we need from you: product access or screen recordings, plus your logo and brand colours.</p>
+        </div>
+
+        <!-- ✏️ ADD A FILM: copy an <li>; data-film is provider:id (wistia or gumlet) -->
+        <div class="sec2" id="launch-work">
+          <span class="lbl">Recent launches</span>
+          <h2>Films that <em>did the work.</em></h2>
+          <ul class="films">
+            <li><button type="button" data-film="gumlet:6ae618a090944ced717e3b36" data-title="AnswerThis (YC S25) launch film"><span class="th" style="background-image:url('https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae618a090944ced717e3b36/thumbnail-1-0.png?format=auto&w=400')"></span><span><b>AnswerThis · YC S25</b><small><strong>100K+ views</strong> · AI research assistant</small></span><span class="pl" aria-hidden="true"></span></button></li>
+            <li><button type="button" data-film="wistia:d58oohs551" data-title="Blackbox AI"><span class="th" style="background-image:url('https://embed-ssl.wistia.com/deliveries/70791cd8eaca1e733891d49b3c2ba16cd6e1b907.jpg?image_crop_resized=400x225')"></span><span><b>Blackbox AI</b><small>AI coding assistant</small></span><span class="pl" aria-hidden="true"></span></button></li>
+            <li><button type="button" data-film="wistia:737zf4a5ue" data-title="Financial workflows"><span class="th" style="background-image:url('https://embed-ssl.wistia.com/deliveries/f7f22504e42a45202a3900b706085362a2a47865.jpg?image_crop_resized=400x225')"></span><span><b>Financial workflows</b><small>Motion design for financial software</small></span><span class="pl" aria-hidden="true"></span></button></li>
+            <li><button type="button" data-film="wistia:16o66aqxfu" data-title="Product demo"><span class="th" style="background-image:url('https://embed-ssl.wistia.com/deliveries/856fd5aed8bdabff214fa0404dc8f1f9a53c4e03.jpg?image_crop_resized=400x225')"></span><span><b>Product demo</b><small>A product walkthrough in motion</small></span><span class="pl" aria-hidden="true"></span></button></li>
+            <li><button type="button" data-film="wistia:x8kxs06p0s" data-title="SaaS explainer"><span class="th" style="background-image:url('https://embed-ssl.wistia.com/deliveries/0d2817a16bc105e505abddcc2b80ae7b906fec4a.jpg?image_crop_resized=400x225')"></span><span><b>SaaS explainer</b><small>The whole product, explained clearly</small></span><span class="pl" aria-hidden="true"></span></button></li>
+          </ul>
+        </div>
+
+        <div class="sec2">
+          <span class="lbl">FAQ</span>
+          <h2>Questions, <em>answered.</em></h2>
+          <div class="faq">
+            <details><summary>What is a launch video?</summary><p>A short film introducing your product, usually combining the founder's story, product footage and motion graphics.</p></details>
+            <details><summary>Do I need to be on camera?</summary><p>For founder-led launches, yes. We help with the script, preparation and delivery.</p></details>
+            <details><summary>Can you work with footage we already have?</summary><p>Yes. We can build the video around existing footage, product recordings and brand assets.</p></details>
+            <details><summary>Can you help beyond launch day?</summary><p>Yes. Our founder-led content keeps your product and perspective in front of your audience.</p></details>
+          </div>
+        </div>
+
+        <div class="sec2">
+          <h2>Launching <em>soon?</em></h2>
+          <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Book a call</a><a href="#founders" class="btn-o">Next: Founder-led content</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE 02: FOUNDER-LED CONTENT -->
+    <section class="ov-view" data-view="founders" aria-label="Founder-led content">
+      <div class="col">
+        <a href="#explore" class="back">← All services</a>
+        <span class="lbl">02 · Founder-led content</span>
+        <h1>Build the voice <em>behind the company.</em></h1>
+        <p class="lede">An ongoing content system built around you, the founder. Month after month, not just on launch day. You record, we handle the rest.</p>
+        <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Book a call</a></div>
+        <div class="proof"><b>&lt;2 hrs</b><span>of your time a month. One recording, one review call.</span></div>
+
+        <div class="sec2">
+          <span class="lbl">How it works</span>
+          <h2>From strategy <em>to system.</em></h2>
+          <ol class="steps">
+            <li><i>01</i><div><h3>Strategy call</h3><p>Pillars and a point of view, first.</p></div></li>
+            <li><i>02</i><div><h3>Monthly scripting</h3><p>Written in your voice, every month.</p></div></li>
+            <li><i>03</i><div><h3>Production</h3><p>You record. We edit, caption and polish.</p></div></li>
+            <li><i>04</i><div><h3>Distribution &amp; review</h3><p>Published on LinkedIn, X and YouTube, tracked and refined.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="sec2">
+          <span class="lbl">What we build</span>
+          <h2>Momentum <em>that compounds.</em></h2>
+          <ul class="gets">
+            <li><b>Content strategy</b><span>Pillars and a roadmap before any script.</span></li>
+            <li><b>Scripting</b><span>Every piece written in your voice.</span></li>
+            <li><b>Production &amp; editing</b><span>Investor-grade, on a monthly cadence.</span></li>
+            <li><b>Distribution</b><span>LinkedIn, X and YouTube, handled.</span></li>
+            <li><b>Narrative consistency</b><span>One clear story everywhere you show up.</span></li>
+            <li><b>Monthly review</b><span>What lands gets sharper every month.</span></li>
+          </ul>
+        </div>
+
+        <div class="sec2">
+          <span class="lbl">FAQ</span>
+          <h2>Questions, <em>answered.</em></h2>
+          <div class="faq">
+            <details><summary>What's the minimum commitment?</summary><p>3 months. A system needs time to compound.</p></details>
+            <details><summary>Do I have to be on camera?</summary><p>Yes. People trust a real founder, not a brand account.</p></details>
+            <details><summary>Can you guarantee results?</summary><p>No one honestly can. We guarantee the strategy, the cadence and the work.</p></details>
+            <details><summary>What if I don't have an audience yet?</summary><p>That's the best time to start. Build the story before you need it.</p></details>
+          </div>
+        </div>
+
+        <div class="sec2">
+          <h2>Let's build <em>your narrative.</em></h2>
+          <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Book a call</a><a href="#podcast" class="btn-o">Next: Podcast systems</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE 03: PODCAST SYSTEMS -->
+    <section class="ov-view" data-view="podcast" aria-label="Podcast systems">
+      <div class="col">
+        <a href="#explore" class="back">← All services</a>
+        <span class="lbl">03 · Podcast systems</span>
+        <h1>One episode. <em>A month of content.</em></h1>
+        <p class="lede">Podcast production and distribution for VCs, GPs and founders with a show. You record. We clip, caption and post.</p>
+        <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Book a call</a></div>
+        <div class="proof"><b>30+</b><span>clips and a trailer from every episode, in 5 business days</span></div>
+
+        <div class="sec2">
+          <span class="lbl">How it works</span>
+          <h2>From recording <em>to clip.</em></h2>
+          <ol class="steps">
+            <li><i>01</i><div><h3>You record</h3><p>Send us the raw file. That's it.</p></div></li>
+            <li><i>02</i><div><h3>We edit and clip</h3><p>30 clips delivered in 5 business days.</p></div></li>
+            <li><i>03</i><div><h3>You approve</h3><p>One calendar, one round of revisions.</p></div></li>
+            <li><i>04</i><div><h3>We distribute</h3><p>Posted everywhere, tracked weekly.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="sec2">
+          <span class="lbl">Everything done for you</span>
+          <h2>A full content <em>ecosystem.</em></h2>
+          <ul class="gets">
+            <li><b>Editing &amp; audio</b><span>Clean cuts, colour, pacing and studio-quality sound.</span></li>
+            <li><b>Short-form clips</b><span>30+ clips with captions and hooks.</span></li>
+            <li><b>Trailers</b><span>Hooks that drive tune-ins.</span></li>
+            <li><b>Distribution</b><span>Guest and theme page distribution.</span></li>
+            <li><b>Titles &amp; thumbnails</b><span>Built for click-through.</span></li>
+            <li><b>Monthly report</b><span>Views, reach and growth, every month.</span></li>
+          </ul>
+        </div>
+
+        <div class="sec2">
+          <span class="lbl">FAQ</span>
+          <h2>Questions, <em>answered.</em></h2>
+          <div class="faq">
+            <details><summary>How fast do I get clips back?</summary><p>5 business days. 30 clips and a trailer, with a content calendar.</p></details>
+            <details><summary>What's the minimum commitment?</summary><p>3 months. Distribution compounds over time.</p></details>
+            <details><summary>Do you handle guest booking?</summary><p>No. We handle everything after you hit record.</p></details>
+            <details><summary>What if my recording quality isn't great?</summary><p>Most home setups work. If audio is a problem, we'll flag it on day one.</p></details>
+          </div>
+        </div>
+
+        <div class="sec2">
+          <h2>Ready to scale <em>your podcast?</em></h2>
+          <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Book a call</a><a href="#launch" class="btn-o">Next: Launch films</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS  ✏️ ADD A CLIENT: copy an <li> -->
+    <section class="ov-view" data-view="clients" aria-label="Clients">
+      <div class="col">
+        <span class="lbl">Clients</span>
+        <h1>Startups we've <em>told stories with.</em></h1>
+        <ul class="cl-list">
+          <li><button type="button" class="cl-row" data-film="gumlet:6ae618a090944ced717e3b36" data-title="AnswerThis (YC S25) launch film"><span class="cl-logo"><img class="at" src="logos/answerthis.svg" alt="AnswerThis"></span><span class="cl-what"><strong>100K+ views</strong>Launch film · YC S25</span><span class="cl-go">Watch ▶</span></button></li>
+          <li><button type="button" class="cl-row" data-film="wistia:d58oohs551" data-title="Blackbox AI"><span class="cl-logo">Blackbox AI</span><span class="cl-what">Launch film · AI coding</span><span class="cl-go">Watch ▶</span></button></li>
+          <li><a class="cl-row" href="https://www.antimattr.one/" target="_blank" rel="noopener"><span class="cl-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5v15h14.5z"/></svg><span class="mono">antimattr</span></span><span class="cl-what">Voice AI wearables · YC F26</span><span class="cl-go">Visit ↗</span></a></li>
+          <li><a class="cl-row" href="https://byteask.ai/" target="_blank" rel="noopener"><span class="cl-logo"><img class="ba" src="logos/byteask.svg" alt="">ByteAsk</span><span class="cl-what">AI agents for C and C++ · YC F26</span><span class="cl-go">Visit ↗</span></a></li>
+          <li><a class="cl-row" href="https://limrun.com/" target="_blank" rel="noopener"><span class="cl-logo"><img src="logos/limrun.svg" alt="Limrun"></span><span class="cl-what">Mobile dev sandboxes · YC S26</span><span class="cl-go">Visit ↗</span></a></li>
+          <li><div class="cl-row"><span class="cl-logo">Verithrive</span><span class="cl-what"></span><span class="cl-go"></span></div></li>
+        </ul>
+        <div class="ctas"><a href="https://cal.com/inflowmediahouse/30min" class="btn-a">Become the next one</a></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Film player -->
+<div class="film" id="film" aria-hidden="true" role="dialog" aria-label="Film player">
+  <div class="film-box">
+    <div class="film-top"><span class="film-ttl"></span><button type="button" class="film-x">Close <b>&times;</b></button></div>
+    <div class="film-frame"><iframe title="Film" allow="autoplay; fullscreen"></iframe></div>
+  </div>
+</div>
+
+<script src="explore.js"></script>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 }}
 </script>
-<script type="module" src="hero3d.js"></script>
+<script type="module" src="sky3d.js"></script>
 <script src="shared.js"></script>
 </body>
 </html>
