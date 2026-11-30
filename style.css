@@ -501,3 +501,10 @@ body::after{content:'';position:fixed;top:0;bottom:0;left:50%;z-index:999;pointe
 .cta-dark .btn-p{background:#fff;color:#141414;border-color:#fff}
 .cta-dark .btn-p::after{background-color:rgba(10,10,10,.08);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
 .cta-dark .btn-p:hover{background:#E8EEFF}
+
+/* ---- BRAND: just the mark and "Inflow." top-left, no bar ---- */
+.brand{position:absolute;top:28px;left:max(24px,calc((100% - 1180px)/2));z-index:20;display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:600 26px/1 var(--ff-d);letter-spacing:-.035em;text-shadow:0 2px 20px rgba(14,40,110,.25);transition:opacity .3s}
+.brand span{color:var(--amb)}
+.brand .mk{height:18px}
+body.ov-open > .brand{opacity:0;pointer-events:none}
+@media(max-width:900px){.brand{top:20px;left:20px;font-size:22px}.brand .mk{height:15px}}

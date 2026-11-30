@@ -12,7 +12,6 @@
   const film = document.getElementById('film');
   const filmFrame = film.querySelector('iframe');
   const VIEWS = ['explore', 'clients', 'launch', 'founders', 'podcast'];
-  const TAB = {explore: 'services', launch: 'services', founders: 'services', podcast: 'services', clients: 'clients'};
   let current = null, opener = null;
   const HOME = {tod: .16, tv: ['mark', 'views', 'videos', 'clients'], focus: false};
   const SCENE = {
@@ -40,7 +39,6 @@
     if (!was) { opener = document.activeElement; scrollTo({top: 0, behavior: 'instant'}); }   // keep the sky behind the glass
     ov.dataset.view = view;
     ov.querySelectorAll('.ov-view').forEach(v => v.classList.toggle('on', v.dataset.view === view));
-    ov.querySelectorAll('.ov-tab').forEach(t => t.setAttribute('aria-current', t.dataset.tab === TAB[view] ? 'page' : 'false'));
     if (view !== was) {
       scroller.scrollTop = 0;
       const h = ov.querySelector(`.ov-view[data-view="${view}"] h1, .ov-view[data-view="${view}"] h2`);

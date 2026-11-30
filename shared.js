@@ -50,7 +50,8 @@ if(cur && curR && getComputedStyle(cur).display !== 'none'){
 }
 
 /* ---- NAV SCROLL ---- */
-window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
+const navEl=document.getElementById('nav');
+if(navEl) window.addEventListener('scroll',()=>navEl.classList.toggle('sc',scrollY>60));
 
 /* ---- SCROLL REVEAL ---- */
 const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1});
