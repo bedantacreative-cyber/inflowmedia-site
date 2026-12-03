@@ -7,19 +7,14 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const cats = CATEGORIES.filter(c => VIDEOS.some(v => v.cat === c.id));
 
-  /* Header counts */
-  const short = VIDEOS.filter(v => v.cat.startsWith('shorts')).length;
-  document.getElementById('cnt').innerHTML =
-    `<span><b>${VIDEOS.length}</b>videos</span><span><b>${cats.length}</b>categories</span><span><b>${short}</b>short form</span>`;
-
   /* Sections and cards */
   let order = [];
-  cats.forEach((c, ci) => {
+  cats.forEach(c => {
     const list = VIDEOS.filter(v => v.cat === c.id);
     const shapes = ['wide', 'tall'].filter(s => list.some(v => v.shape === s));
     const sec = document.createElement('section');
     sec.className = 'cat'; sec.id = c.id; sec.dataset.cat = c.id;
-    sec.innerHTML = `<div class="cat-hd"><div><span>${String(ci + 1).padStart(2, '0')} · ${list.length} video${list.length > 1 ? 's' : ''}</span><h2>${esc(c.name)}</h2></div><p>${esc(c.blurb || '')}</p></div>` +
+    sec.innerHTML = `<div class="cat-hd"><div><h2>${esc(c.name)}</h2></div><p>${esc(c.blurb || '')}</p></div>` +
       shapes.map(s => `<div class="grid ${s}">${list.filter(v => v.shape === s).map(v => {
         const i = VIDEOS.indexOf(v);
         return `<button type="button" class="v ${s}" data-i="${i}" aria-label="Play ${esc(v.title)}">` +
@@ -30,8 +25,8 @@
   });
 
   /* Category chips */
-  const all = [{id: 'all', name: 'All', n: VIDEOS.length}].concat(cats.map(c => ({id: c.id, name: c.name, n: VIDEOS.filter(v => v.cat === c.id).length})));
-  chips.innerHTML = all.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="false">${esc(c.name)} <small>${c.n}</small></button>`).join('');
+  const all = [{id: 'all', name: 'All work'}].concat(cats.map(c => ({id: c.id, name: c.name})));
+  chips.innerHTML = all.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('');
   function filter(id, scroll) {
     const valid = all.some(c => c.id === id) ? id : 'all';
     chips.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === valid)));

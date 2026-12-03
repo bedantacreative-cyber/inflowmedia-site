@@ -136,9 +136,8 @@ h2{font:600 clamp(30px,3.4vw,46px)/1.04 var(--ff-d);letter-spacing:-.035em}
   <a href="/" class="brand" aria-label="Inflow Media House"><svg viewBox="0 0 842 359" aria-hidden="true"><defs><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-80" width="900" height="520"><rect x="-20" y="-80" width="900" height="520" fill="#fff"/><circle cx="448" cy="-61" r="91"/><circle cx="635.5" cy="-61" r="91"/><circle cx="192" cy="420" r="91"/></mask></defs><g mask="url(#mk)"><polygon points="290,0 467.3,0 177.3,359 0,359"/><polygon points="477.3,0 654.7,0 364.7,359 187.3,359"/><polygon points="664.7,0 842,0 552,359 374.7,359"/></g></svg><b>Inflow<span>.</span></b></a>
   <span class="lbl">Private showcase</span>
   <h1>The work, <em>in one place.</em></h1>
-  <p>Tech launches, SaaS videos and short form, made for founders and startups. Press play on anything.</p>
-  <div class="cnt" id="cnt"></div>
-</header>
+  <p>Founder shorts, tech stories, launch films and SaaS demos, made for founders and startups. Press play on anything.</p>
+  </header>
 
 <div class="bar"><div class="chips" id="chips" role="group" aria-label="Filter by category"></div></div>
 
@@ -168,10 +167,10 @@ h2{font:600 clamp(30px,3.4vw,46px)/1.04 var(--ff-d);letter-spacing:-.035em}
    To add a new section, add it to CATEGORIES.
    ============================================================ */
 const CATEGORIES = [
-  {id: 'launch',  name: 'Tech launch videos',       blurb: 'Launch films that put a product in front of the right people on day one.'},
-  {id: 'saas',    name: 'SaaS videos',              blurb: 'Demos, explainers and motion design that make software easy to get.'},
-  {id: 'shortsH', name: 'Short form · horizontal',  blurb: 'Short, story-led cuts in landscape.'},
-  {id: 'shortsV', name: 'Short form · vertical',    blurb: 'Reels for founders and startups, built for the feed.'}
+  {id: 'shorts',  name: 'Founder Shorts',        blurb: '9:16 cuts for X, LinkedIn and Reels, built around the founder.'},
+  {id: 'stories', name: 'Tech Stories',          blurb: '16:9 breakdowns of the people, products and hardware shaping tech.'},
+  {id: 'launch',  name: 'Launch Films',          blurb: 'Day-one launch videos for YC-backed startups.'},
+  {id: 'saas',    name: 'SaaS & Product Demos',  blurb: 'Explainers, walkthroughs and motion UI that make software click.'}
 ];
 const VIDEOS = [
   {cat:'launch', src:'gumlet:6ae618a090944ced717e3b36', shape:'wide', title:"AnswerThis", note:"YC S25 · 100K+ views", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae618a090944ced717e3b36/thumbnail-1-0.png?format=auto&w=640'},
@@ -181,15 +180,15 @@ const VIDEOS = [
   {cat:'saas', src:'wistia:16o66aqxfu', shape:'wide', title:"Product demo", note:"A product walkthrough in motion", thumb:'https://embed-ssl.wistia.com/deliveries/856fd5aed8bdabff214fa0404dc8f1f9a53c4e03.jpg?image_crop_resized=640x360'},
   {cat:'saas', src:'wistia:crcr81oeg6', shape:'wide', title:"Motion graphics", note:"Product motion design", thumb:'https://embed-ssl.wistia.com/deliveries/b9700e56cade61226244fa1c73f10dca08ba9180.jpg?image_crop_resized=640x360'},
   {cat:'saas', src:'wistia:x8kxs06p0s', shape:'wide', title:"SaaS explainer", note:"The whole product, explained clearly", thumb:'https://embed-ssl.wistia.com/deliveries/0d2817a16bc105e505abddcc2b80ae7b906fec4a.jpg?image_crop_resized=640x360'},
-  {cat:'shortsH', src:'gumlet:6b10f5b438c3adece8007a91', shape:'wide', title:"Jensen Huang", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f5b438c3adece8007a91/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsH', src:'gumlet:6b10f8fb38c3adece800d1f3', shape:'wide', title:"Palmer Luckey", note:"Reforged sword", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f8fb38c3adece800d1f3/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsH', src:'gumlet:6b10f4c3f7d67ad455f1db68', shape:'wide', title:"The Real GTA", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f4c3f7d67ad455f1db68/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsH', src:'gumlet:6ae617a918a64b94382194ab', shape:'wide', title:"Hardware story", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194ab/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsH', src:'gumlet:6ac3e3e05599ef1e51a917ea', shape:'wide', title:"Story-led", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ac3e3e05599ef1e51a917ea/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsV', src:'gumlet:6ae617a918a64b94382194aa', shape:'tall', title:"ByteAsk", note:"YC F26", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194aa/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsV', src:'gumlet:6a8c444ec427de134538b74b', shape:'tall', title:"Ankur", note:"Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444ec427de134538b74b/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsV', src:'gumlet:6a8c444e28f2c759010f3f94', shape:'tall', title:"Inflow reel", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444e28f2c759010f3f94/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shortsV', src:'gumlet:6a8c48cfc427de134538d38b', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c48cfc427de134538d38b/thumbnail-1-0.png?format=auto&w=640'}
+  {cat:'stories', src:'gumlet:6b10f5b438c3adece8007a91', shape:'wide', title:"Jensen Huang", note:"NVIDIA · Tech story", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f5b438c3adece8007a91/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'stories', src:'gumlet:6b10f8fb38c3adece800d1f3', shape:'wide', title:"Palmer Luckey", note:"Anduril · Reforged sword", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f8fb38c3adece800d1f3/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'stories', src:'gumlet:6b10f4c3f7d67ad455f1db68', shape:'wide', title:"The Real GTA", note:"Gaming · Tech story", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f4c3f7d67ad455f1db68/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'stories', src:'gumlet:6ae617a918a64b94382194ab', shape:'wide', title:"Hardware story", note:"Hardware · Tech story", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194ab/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'stories', src:'gumlet:6ac3e3e05599ef1e51a917ea', shape:'wide', title:"Story-led", note:"Narrative cut", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ac3e3e05599ef1e51a917ea/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6ae617a918a64b94382194aa', shape:'tall', title:"ByteAsk", note:"YC F26", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194aa/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a8c444ec427de134538b74b', shape:'tall', title:"Ankur", note:"Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444ec427de134538b74b/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a8c444e28f2c759010f3f94', shape:'tall', title:"Inflow reel", note:"Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444e28f2c759010f3f94/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a8c48cfc427de134538d38b', shape:'tall', title:"Founder short", note:"Founder-led", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c48cfc427de134538d38b/thumbnail-1-0.png?format=auto&w=640'}
 ];
 </script>
 <script src="/showcase/showcase.js"></script>
