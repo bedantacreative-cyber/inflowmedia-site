@@ -2,13 +2,56 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/work", "destination": "/#explore", "permanent": true },
-    { "source": "/results", "destination": "/#explore", "permanent": true },
-    { "source": "/case-studies/:path*", "destination": "/#explore", "permanent": true },
-    { "source": "/services", "destination": "/#explore", "permanent": true },
-    { "source": "/contact", "destination": "/#explore", "permanent": true },
-    { "source": "/launch", "destination": "/#launch", "permanent": true },
-    { "source": "/founders", "destination": "/#founders", "permanent": true },
-    { "source": "/podcast", "destination": "/#podcast", "permanent": true }
+    {
+      "source": "/work",
+      "destination": "/#explore",
+      "permanent": true
+    },
+    {
+      "source": "/results",
+      "destination": "/#explore",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:path*",
+      "destination": "/#explore",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#explore",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#explore",
+      "permanent": true
+    },
+    {
+      "source": "/launch",
+      "destination": "/#launch",
+      "permanent": true
+    },
+    {
+      "source": "/founders",
+      "destination": "/#founders",
+      "permanent": true
+    },
+    {
+      "source": "/podcast",
+      "destination": "/#podcast",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/showcase(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
   ]
 }

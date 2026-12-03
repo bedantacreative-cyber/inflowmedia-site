@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- PRIVATE SHOWCASE: not linked anywhere on the site and hidden from search engines.
+     Share it by sending the link: https://www.inflowmediahouse.com/showcase -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070D2E">
+<title>Showcase | Inflow Media House</title>
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#060914;--fg:#0E1628;--line:rgba(255,255,255,.12);--mute:rgba(255,255,255,.62);--amb:#E0A050;
+  --ff-d:'Switzer','Inter',system-ui,sans-serif;--ff-b:'Inter',system-ui,-apple-system,sans-serif;--ff-s:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(.32,.72,0,1);--wrap:max(20px,calc((100% - 1240px)/2))}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--ink);color:#fff;font:16px/1.5 var(--ff-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--amb);outline-offset:3px;border-radius:8px}
+body.lb-open{overflow:hidden}
+
+/* Header: a dusk sky over the hill */
+.sk{position:relative;min-height:min(70vh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--wrap) 120px;overflow:hidden;
+  background:
+    radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 34%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fff,transparent),
+    radial-gradient(1px 1px at 63% 26%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 78% 14%,#fff,transparent),radial-gradient(1px 1px at 90% 38%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1px 1px at 6% 44%,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 54% 42%,rgba(255,255,255,.8),transparent),
+    radial-gradient(ellipse 80% 34% at 50% 92%,rgba(242,160,96,.75),transparent 70%),
+    linear-gradient(180deg,#070D2E 0%,#1C2A68 46%,#5A4E9E 74%,#E0905A 100%)}
+.sk::after{content:'';position:absolute;left:-15%;right:-15%;bottom:-62%;height:84%;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#3C5418,#1B2709 55%,#0A0F05);box-shadow:0 -10px 60px rgba(240,150,90,.45)}
+.sk > *{position:relative;z-index:1}
+.brand{position:absolute;top:28px;left:var(--wrap);display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:600 26px/1 var(--ff-d);letter-spacing:-.035em}
+.brand b{font:inherit}.brand span{color:var(--amb)}
+.brand svg{height:18px;width:auto;fill:#fff}
+.lbl{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--ff-b);letter-spacing:.14em;text-transform:uppercase;color:#FFC48A;margin-bottom:18px}
+.lbl::before{content:'';width:6px;height:6px;border-radius:50%;background:#FFC48A;box-shadow:0 0 0 4px rgba(255,196,138,.18)}
+h1{font:600 clamp(44px,6.6vw,96px)/1 var(--ff-d);letter-spacing:-.045em;max-width:900px}
+h1 em,h2 em{font-family:var(--ff-s);font-style:italic;font-weight:400;letter-spacing:-.01em;color:#FFC48A;font-size:1.06em}
+.sk p{margin-top:20px;max-width:540px;font-size:17px;color:rgba(255,255,255,.82)}
+.cnt{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--mute)}
+.cnt b{display:block;font:600 30px/1 var(--ff-d);letter-spacing:-.03em;color:#fff;margin-bottom:6px}
+
+/* Category bar */
+.bar{position:sticky;top:0;z-index:20;padding:14px var(--wrap);background:rgba(6,9,20,.78);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:rgba(255,255,255,.78);font:500 14px/1 var(--ff-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chip small{font-size:12px;color:rgba(255,255,255,.45)}
+.chip:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.chip[aria-pressed=true]{background:#fff;color:var(--fg);border-color:#fff}
+.chip[aria-pressed=true] small{color:rgba(14,22,40,.55)}
+
+/* Sections */
+main{padding:0 var(--wrap) 40px}
+.cat{padding-top:72px}
+.cat[hidden]{display:none}
+.cat-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.cat-hd span{display:block;font:500 13px/1 var(--ff-b);color:var(--mute);margin-bottom:12px}
+h2{font:600 clamp(30px,3.4vw,46px)/1.04 var(--ff-d);letter-spacing:-.035em}
+.cat-hd p{max-width:420px;color:var(--mute);font-size:15px}
+.grid{display:grid;gap:16px}
+.grid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.tall{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* Cards */
+.v{position:relative;display:block;width:100%;border:0;padding:0;background:#0D1226;border-radius:16px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;
+  box-shadow:0 0 0 1px var(--line);opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .3s}
+.v.in{opacity:1;transform:none}
+.v.wide{aspect-ratio:16/9}
+.v.tall{aspect-ratio:9/16}
+.v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s}
+.v::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,9,20,.92))}
+.v:hover img{transform:scale(1.05);filter:brightness(1.08)}
+.v:hover{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 24px 50px -24px rgba(0,0,0,.8)}
+.v-play{position:absolute;left:50%;top:50%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);opacity:0;transform:scale(.85);transition:opacity .35s,transform .45s var(--ease)}
+.v-play::after{content:'';margin-left:4px;border-left:15px solid var(--fg);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.v:hover .v-play,.v:focus-visible .v-play{opacity:1;transform:none}
+.v-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px}
+.v-cap b{display:block;font:600 16px/1.25 var(--ff-d);letter-spacing:-.01em}
+.v-cap small{display:block;margin-top:4px;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v.tall .v-cap{padding:12px}
+.v.tall .v-cap b{font-size:14.5px}
+
+/* Closing */
+.end{margin:96px var(--wrap) 0;padding:56px 0 40px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.end h2{max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:#fff;color:var(--fg);font:600 15px/1 var(--ff-b);text-decoration:none;transition:transform .35s var(--ease),background .25s}
+.btn::after{content:'→'}
+.btn:hover{transform:translateY(-2px);background:#FFF0DD}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px var(--wrap) 28px;font-size:13px;color:rgba(255,255,255,.45)}
+.foot a{color:rgba(255,255,255,.7);text-decoration:none}
+.foot a:hover{color:#fff}
+
+/* Player */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:64px 72px 40px;background:rgba(3,5,12,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+.lb.on{opacity:1;visibility:visible;transition:opacity .3s}
+.lb-box{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 40px 100px -30px #000}
+.lb-box.wide{width:min(1180px,calc(100vw - 160px),calc((100svh - 140px) * 16 / 9));aspect-ratio:16/9}
+.lb-box.tall{height:calc(100svh - 140px);aspect-ratio:9/16;max-width:calc(100vw - 40px)}
+.lb-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb-top{position:absolute;top:16px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:500 14px/1.3 var(--ff-b)}
+.lb-top small{color:var(--mute);margin-left:8px}
+.lb-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background .25s}
+.lb-btn:hover{background:rgba(255,255,255,.16)}
+.lb-prev,.lb-next{position:absolute;top:50%;margin-top:-22px}
+.lb-prev{left:16px}.lb-next{right:16px}
+
+@media(max-width:1100px){.grid.tall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){
+  .sk{padding:100px 20px 96px;min-height:auto}
+  .brand{top:20px;left:20px;font-size:22px}.brand svg{height:15px}
+  .bar{padding:10px 20px}
+  main{padding:0 20px 20px}
+  .cat{padding-top:52px}
+  .grid.wide{grid-template-columns:1fr 1fr;gap:12px}
+  .grid.tall{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .end{margin:64px 20px 0}
+  .foot{padding:20px}
+  .lb{padding:70px 12px 24px}
+  .lb-box.wide{width:100%}
+  .lb-box.tall{height:auto;width:min(100%,calc((100svh - 120px) * 9 / 16))}
+  .lb-prev,.lb-next{top:auto;bottom:20px;margin:0}
+}
+@media(max-width:560px){.grid.wide{grid-template-columns:1fr}.grid.tall{grid-template-columns:1fr 1fr}.v-cap small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.v{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="sk">
+  <a href="/" class="brand" aria-label="Inflow Media House"><svg viewBox="0 0 842 359" aria-hidden="true"><defs><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-80" width="900" height="520"><rect x="-20" y="-80" width="900" height="520" fill="#fff"/><circle cx="448" cy="-61" r="91"/><circle cx="635.5" cy="-61" r="91"/><circle cx="192" cy="420" r="91"/></mask></defs><g mask="url(#mk)"><polygon points="290,0 467.3,0 177.3,359 0,359"/><polygon points="477.3,0 654.7,0 364.7,359 187.3,359"/><polygon points="664.7,0 842,0 552,359 374.7,359"/></g></svg><b>Inflow<span>.</span></b></a>
+  <span class="lbl">Private showcase</span>
+  <h1>The work, <em>in one place.</em></h1>
+  <p>Launch films, founder content, podcasts and the people we've made them for. Press play on anything.</p>
+  <div class="cnt" id="cnt"></div>
+</header>
+
+<div class="bar"><div class="chips" id="chips" role="group" aria-label="Filter by category"></div></div>
+
+<main id="work"></main>
+
+<section class="end">
+  <h2>Want something <em>like this?</em></h2>
+  <a href="https://cal.com/inflowmediahouse/30min" class="btn">Book a call</a>
+</section>
+<div class="foot"><span>© 2026 Inflow Media House</span><span><a href="mailto:bedanta@inflowmediahouse.com">bedanta@inflowmediahouse.com</a> · <a href="https://www.instagram.com/inflow.mh/" target="_blank" rel="noopener">Instagram</a></span></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+  <div class="lb-top"><span id="lbTtl"></span><button type="button" class="lb-btn" id="lbX" aria-label="Close">&times;</button></div>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous video">&larr;</button>
+  <div class="lb-box wide" id="lbBox"><iframe id="lbFrame" title="Video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe></div>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next video">&rarr;</button>
+</div>
+
+<script>
+/* ============================================================
+   ✏️ YOUR VIDEOS. To add one, copy a line and change it:
+     cat    which section it goes in (see CATEGORIES below)
+     src    where it's hosted: 'wistia:ID', 'gumlet:ID' or 'youtube:ID'
+     shape  'wide' (16:9) or 'tall' (9:16 reels)
+     title / note   the text on the card
+     thumb  the preview image (copy it from the host, or leave '' for a plain card)
+   To add a new section, add it to CATEGORIES.
+   ============================================================ */
+const CATEGORIES = [
+  {id: 'launch',       name: 'Launch films',        blurb: 'Films that put a product in front of the right people on launch day.'},
+  {id: 'product',      name: 'Product & motion',    blurb: 'Demos, explainers and motion design that make software easy to get.'},
+  {id: 'shorts',       name: 'Founder shorts',      blurb: 'Short form, built around founders and their point of view.'},
+  {id: 'podcast',      name: 'Podcasts',            blurb: 'Full episodes and the clips cut from them.'},
+  {id: 'testimonials', name: 'Testimonials',        blurb: 'In their own words.'}
+];
+const VIDEOS = [
+  {cat:'launch', src:'gumlet:6ae618a090944ced717e3b36', shape:'wide', title:"AnswerThis", note:"YC S25 \u00b7 100K+ views", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae618a090944ced717e3b36/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'launch', src:'gumlet:6ae62184569ab365102e9dbf', shape:'wide', title:"Limrun", note:"YC S26 \u00b7 Your cloud agent can build mobile apps now", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae62184569ab365102e9dbf/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'launch', src:'wistia:d58oohs551', shape:'wide', title:"Blackbox AI", note:"AI coding assistant", thumb:'https://embed-ssl.wistia.com/deliveries/70791cd8eaca1e733891d49b3c2ba16cd6e1b907.jpg?image_crop_resized=640x360'},
+  {cat:'launch', src:'gumlet:6ae617a918a64b94382194ab', shape:'wide', title:"Hardware story", note:"Launch film", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194ab/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'launch', src:'gumlet:6ac3e3e05599ef1e51a917ea', shape:'wide', title:"Story-led launch", note:"Launch film", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ac3e3e05599ef1e51a917ea/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'launch', src:'gumlet:6ae61d6d569ab365102e9ab6', shape:'wide', title:"Launch cut", note:"Launch film", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae61d6d569ab365102e9ab6/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'product', src:'wistia:737zf4a5ue', shape:'wide', title:"Financial workflows", note:"Motion design for financial software", thumb:'https://embed-ssl.wistia.com/deliveries/f7f22504e42a45202a3900b706085362a2a47865.jpg?image_crop_resized=640x360'},
+  {cat:'product', src:'wistia:16o66aqxfu', shape:'wide', title:"Product demo", note:"A product walkthrough in motion", thumb:'https://embed-ssl.wistia.com/deliveries/856fd5aed8bdabff214fa0404dc8f1f9a53c4e03.jpg?image_crop_resized=640x360'},
+  {cat:'product', src:'wistia:crcr81oeg6', shape:'wide', title:"Motion graphics", note:"Product motion design", thumb:'https://embed-ssl.wistia.com/deliveries/b9700e56cade61226244fa1c73f10dca08ba9180.jpg?image_crop_resized=640x360'},
+  {cat:'product', src:'wistia:x8kxs06p0s', shape:'wide', title:"SaaS explainer", note:"The whole product, explained clearly", thumb:'https://embed-ssl.wistia.com/deliveries/0d2817a16bc105e505abddcc2b80ae7b906fec4a.jpg?image_crop_resized=640x360'},
+  {cat:'shorts', src:'gumlet:6ae617a918a64b94382194aa', shape:'tall', title:"ByteAsk", note:"YC F26 \u00b7 Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194aa/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a8c48cfc427de134538d38b', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c48cfc427de134538d38b/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a8c444ec427de134538b74b', shape:'tall', title:"Ankur", note:"Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444ec427de134538b74b/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a8c444e28f2c759010f3f94', shape:'tall', title:"Inflow reel", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444e28f2c759010f3f94/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a95434110199367b6c6be40', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a95434110199367b6c6be40/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'gumlet:6a95425610199367b6c69b25', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a95425610199367b6c69b25/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shorts', src:'wistia:c8gfvtqz2t', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/17bbafe402c55617961c677bee0aa8dd5a91c529.jpg?image_crop_resized=640x1137'},
+  {cat:'shorts', src:'wistia:p15i9zxadm', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/3c59fa693a6ded69d9e6881c40e3e861e6d452cd.jpg?image_crop_resized=640x1137'},
+  {cat:'shorts', src:'wistia:9o3ne6hf6r', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/b0c128642b177369fb15d1dc99599bf2d295d2d2.jpg?image_crop_resized=640x1137'},
+  {cat:'shorts', src:'wistia:2v5xusf843', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/a9f08b3013052631185e49736a52f1d1e251d0e8.jpg?image_crop_resized=640x1137'},
+  {cat:'shorts', src:'wistia:k663omfq1u', shape:'tall', title:"Founder short", note:"Short form with CTA", thumb:'https://embed-ssl.wistia.com/deliveries/80f76e909ffa5d93f6e3bbb7f5da2b132beedab4.jpg?image_crop_resized=640x1137'},
+  {cat:'podcast', src:'youtube:NkSVmV8br_Y', shape:'wide', title:"The Brand Builders", note:"The Truth About Scaling eCom Brands in 2026 \u00b7 Owais Ghori", thumb:'https://i.ytimg.com/vi/NkSVmV8br_Y/hqdefault.jpg'},
+  {cat:'podcast', src:'gumlet:6a8c444eb6df33640456c965', shape:'wide', title:"Podcast edit", note:"Long form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444eb6df33640456c965/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'podcast', src:'wistia:eis0xc0z6o', shape:'tall', title:"Podcast clip", note:"Short form from an episode", thumb:'https://embed-ssl.wistia.com/deliveries/e5a94595a3dbefeeb7637fa82d584e63ccff335a.jpg?image_crop_resized=640x1137'},
+  {cat:'testimonials', src:'wistia:dcs6kys5m3', shape:'tall', title:"Davey", note:"205K \u00b7 Client testimonial", thumb:'https://embed-ssl.wistia.com/deliveries/d606adad2d2b22944631ef6e2eee4dec3953e3b8.jpg?image_crop_resized=640x1137'},
+  {cat:'testimonials', src:'wistia:7o3m8zv9tm', shape:'tall', title:"Ben Clark", note:"Fat loss coach, UK \u00b7 Client testimonial", thumb:'https://embed-ssl.wistia.com/deliveries/4645290279d175c5606e37321848aa3dfe85bafa.jpg?image_crop_resized=640x1137'},
+  {cat:'testimonials', src:'wistia:tawm9x9m72', shape:'tall', title:"Jeff", note:"Client story", thumb:'https://embed-ssl.wistia.com/deliveries/16693892b7470b50417b69747d442cbc30a14004.jpg?image_crop_resized=640x1137'}
+];
+</script>
+<script src="showcase.js"></script>
+</body>
+</html>
