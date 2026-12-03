@@ -136,7 +136,7 @@ h2{font:600 clamp(30px,3.4vw,46px)/1.04 var(--ff-d);letter-spacing:-.035em}
   <a href="/" class="brand" aria-label="Inflow Media House"><svg viewBox="0 0 842 359" aria-hidden="true"><defs><mask id="mk" maskUnits="userSpaceOnUse" x="-20" y="-80" width="900" height="520"><rect x="-20" y="-80" width="900" height="520" fill="#fff"/><circle cx="448" cy="-61" r="91"/><circle cx="635.5" cy="-61" r="91"/><circle cx="192" cy="420" r="91"/></mask></defs><g mask="url(#mk)"><polygon points="290,0 467.3,0 177.3,359 0,359"/><polygon points="477.3,0 654.7,0 364.7,359 187.3,359"/><polygon points="664.7,0 842,0 552,359 374.7,359"/></g></svg><b>Inflow<span>.</span></b></a>
   <span class="lbl">Private showcase</span>
   <h1>The work, <em>in one place.</em></h1>
-  <p>Launch films, founder content, podcasts and the people we've made them for. Press play on anything.</p>
+  <p>Tech launches, SaaS videos and short form, made for founders and startups. Press play on anything.</p>
   <div class="cnt" id="cnt"></div>
 </header>
 
@@ -168,40 +168,28 @@ h2{font:600 clamp(30px,3.4vw,46px)/1.04 var(--ff-d);letter-spacing:-.035em}
    To add a new section, add it to CATEGORIES.
    ============================================================ */
 const CATEGORIES = [
-  {id: 'launch',       name: 'Launch films',        blurb: 'Films that put a product in front of the right people on launch day.'},
-  {id: 'product',      name: 'Product & motion',    blurb: 'Demos, explainers and motion design that make software easy to get.'},
-  {id: 'shorts',       name: 'Founder shorts',      blurb: 'Short form, built around founders and their point of view.'},
-  {id: 'podcast',      name: 'Podcasts',            blurb: 'Full episodes and the clips cut from them.'},
-  {id: 'testimonials', name: 'Testimonials',        blurb: 'In their own words.'}
+  {id: 'launch',  name: 'Tech launch videos',       blurb: 'Launch films that put a product in front of the right people on day one.'},
+  {id: 'saas',    name: 'SaaS videos',              blurb: 'Demos, explainers and motion design that make software easy to get.'},
+  {id: 'shortsH', name: 'Short form · horizontal',  blurb: 'Short, story-led cuts in landscape.'},
+  {id: 'shortsV', name: 'Short form · vertical',    blurb: 'Reels for founders and startups, built for the feed.'}
 ];
 const VIDEOS = [
-  {cat:'launch', src:'gumlet:6ae618a090944ced717e3b36', shape:'wide', title:"AnswerThis", note:"YC S25 \u00b7 100K+ views", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae618a090944ced717e3b36/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'launch', src:'gumlet:6ae62184569ab365102e9dbf', shape:'wide', title:"Limrun", note:"YC S26 \u00b7 Your cloud agent can build mobile apps now", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae62184569ab365102e9dbf/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'launch', src:'wistia:d58oohs551', shape:'wide', title:"Blackbox AI", note:"AI coding assistant", thumb:'https://embed-ssl.wistia.com/deliveries/70791cd8eaca1e733891d49b3c2ba16cd6e1b907.jpg?image_crop_resized=640x360'},
-  {cat:'launch', src:'gumlet:6ae617a918a64b94382194ab', shape:'wide', title:"Hardware story", note:"Launch film", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194ab/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'launch', src:'gumlet:6ac3e3e05599ef1e51a917ea', shape:'wide', title:"Story-led launch", note:"Launch film", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ac3e3e05599ef1e51a917ea/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'launch', src:'gumlet:6ae61d6d569ab365102e9ab6', shape:'wide', title:"Launch cut", note:"Launch film", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae61d6d569ab365102e9ab6/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'product', src:'wistia:737zf4a5ue', shape:'wide', title:"Financial workflows", note:"Motion design for financial software", thumb:'https://embed-ssl.wistia.com/deliveries/f7f22504e42a45202a3900b706085362a2a47865.jpg?image_crop_resized=640x360'},
-  {cat:'product', src:'wistia:16o66aqxfu', shape:'wide', title:"Product demo", note:"A product walkthrough in motion", thumb:'https://embed-ssl.wistia.com/deliveries/856fd5aed8bdabff214fa0404dc8f1f9a53c4e03.jpg?image_crop_resized=640x360'},
-  {cat:'product', src:'wistia:crcr81oeg6', shape:'wide', title:"Motion graphics", note:"Product motion design", thumb:'https://embed-ssl.wistia.com/deliveries/b9700e56cade61226244fa1c73f10dca08ba9180.jpg?image_crop_resized=640x360'},
-  {cat:'product', src:'wistia:x8kxs06p0s', shape:'wide', title:"SaaS explainer", note:"The whole product, explained clearly", thumb:'https://embed-ssl.wistia.com/deliveries/0d2817a16bc105e505abddcc2b80ae7b906fec4a.jpg?image_crop_resized=640x360'},
-  {cat:'shorts', src:'gumlet:6ae617a918a64b94382194aa', shape:'tall', title:"ByteAsk", note:"YC F26 \u00b7 Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194aa/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shorts', src:'gumlet:6a8c48cfc427de134538d38b', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c48cfc427de134538d38b/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shorts', src:'gumlet:6a8c444ec427de134538b74b', shape:'tall', title:"Ankur", note:"Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444ec427de134538b74b/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shorts', src:'gumlet:6a8c444e28f2c759010f3f94', shape:'tall', title:"Inflow reel", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444e28f2c759010f3f94/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shorts', src:'gumlet:6a95434110199367b6c6be40', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a95434110199367b6c6be40/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shorts', src:'gumlet:6a95425610199367b6c69b25', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a95425610199367b6c69b25/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'shorts', src:'wistia:c8gfvtqz2t', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/17bbafe402c55617961c677bee0aa8dd5a91c529.jpg?image_crop_resized=640x1137'},
-  {cat:'shorts', src:'wistia:p15i9zxadm', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/3c59fa693a6ded69d9e6881c40e3e861e6d452cd.jpg?image_crop_resized=640x1137'},
-  {cat:'shorts', src:'wistia:9o3ne6hf6r', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/b0c128642b177369fb15d1dc99599bf2d295d2d2.jpg?image_crop_resized=640x1137'},
-  {cat:'shorts', src:'wistia:2v5xusf843', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://embed-ssl.wistia.com/deliveries/a9f08b3013052631185e49736a52f1d1e251d0e8.jpg?image_crop_resized=640x1137'},
-  {cat:'shorts', src:'wistia:k663omfq1u', shape:'tall', title:"Founder short", note:"Short form with CTA", thumb:'https://embed-ssl.wistia.com/deliveries/80f76e909ffa5d93f6e3bbb7f5da2b132beedab4.jpg?image_crop_resized=640x1137'},
-  {cat:'podcast', src:'youtube:NkSVmV8br_Y', shape:'wide', title:"The Brand Builders", note:"The Truth About Scaling eCom Brands in 2026 \u00b7 Owais Ghori", thumb:'https://i.ytimg.com/vi/NkSVmV8br_Y/hqdefault.jpg'},
-  {cat:'podcast', src:'gumlet:6a8c444eb6df33640456c965', shape:'wide', title:"Podcast edit", note:"Long form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444eb6df33640456c965/thumbnail-1-0.png?format=auto&w=640'},
-  {cat:'podcast', src:'wistia:eis0xc0z6o', shape:'tall', title:"Podcast clip", note:"Short form from an episode", thumb:'https://embed-ssl.wistia.com/deliveries/e5a94595a3dbefeeb7637fa82d584e63ccff335a.jpg?image_crop_resized=640x1137'},
-  {cat:'testimonials', src:'wistia:dcs6kys5m3', shape:'tall', title:"Davey", note:"205K \u00b7 Client testimonial", thumb:'https://embed-ssl.wistia.com/deliveries/d606adad2d2b22944631ef6e2eee4dec3953e3b8.jpg?image_crop_resized=640x1137'},
-  {cat:'testimonials', src:'wistia:7o3m8zv9tm', shape:'tall', title:"Ben Clark", note:"Fat loss coach, UK \u00b7 Client testimonial", thumb:'https://embed-ssl.wistia.com/deliveries/4645290279d175c5606e37321848aa3dfe85bafa.jpg?image_crop_resized=640x1137'},
-  {cat:'testimonials', src:'wistia:tawm9x9m72', shape:'tall', title:"Jeff", note:"Client story", thumb:'https://embed-ssl.wistia.com/deliveries/16693892b7470b50417b69747d442cbc30a14004.jpg?image_crop_resized=640x1137'}
+  {cat:'launch', src:'gumlet:6ae618a090944ced717e3b36', shape:'wide', title:"AnswerThis", note:"YC S25 · 100K+ views", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae618a090944ced717e3b36/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'launch', src:'gumlet:6ae62184569ab365102e9dbf', shape:'wide', title:"Limrun", note:"YC S26 · Your cloud agent can build mobile apps now", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae62184569ab365102e9dbf/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'saas', src:'wistia:d58oohs551', shape:'wide', title:"Blackbox AI", note:"AI coding assistant", thumb:'https://embed-ssl.wistia.com/deliveries/70791cd8eaca1e733891d49b3c2ba16cd6e1b907.jpg?image_crop_resized=640x360'},
+  {cat:'saas', src:'wistia:737zf4a5ue', shape:'wide', title:"Financial workflows", note:"Motion design for financial software", thumb:'https://embed-ssl.wistia.com/deliveries/f7f22504e42a45202a3900b706085362a2a47865.jpg?image_crop_resized=640x360'},
+  {cat:'saas', src:'wistia:16o66aqxfu', shape:'wide', title:"Product demo", note:"A product walkthrough in motion", thumb:'https://embed-ssl.wistia.com/deliveries/856fd5aed8bdabff214fa0404dc8f1f9a53c4e03.jpg?image_crop_resized=640x360'},
+  {cat:'saas', src:'wistia:crcr81oeg6', shape:'wide', title:"Motion graphics", note:"Product motion design", thumb:'https://embed-ssl.wistia.com/deliveries/b9700e56cade61226244fa1c73f10dca08ba9180.jpg?image_crop_resized=640x360'},
+  {cat:'saas', src:'wistia:x8kxs06p0s', shape:'wide', title:"SaaS explainer", note:"The whole product, explained clearly", thumb:'https://embed-ssl.wistia.com/deliveries/0d2817a16bc105e505abddcc2b80ae7b906fec4a.jpg?image_crop_resized=640x360'},
+  {cat:'shortsH', src:'gumlet:6b10f5b438c3adece8007a91', shape:'wide', title:"Jensen Huang", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f5b438c3adece8007a91/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsH', src:'gumlet:6b10f8fb38c3adece800d1f3', shape:'wide', title:"Palmer Luckey", note:"Reforged sword", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f8fb38c3adece800d1f3/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsH', src:'gumlet:6b10f4c3f7d67ad455f1db68', shape:'wide', title:"The Real GTA", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6b10f4c3f7d67ad455f1db68/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsH', src:'gumlet:6ae617a918a64b94382194ab', shape:'wide', title:"Hardware story", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194ab/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsH', src:'gumlet:6ac3e3e05599ef1e51a917ea', shape:'wide', title:"Story-led", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ac3e3e05599ef1e51a917ea/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsV', src:'gumlet:6ae617a918a64b94382194aa', shape:'tall', title:"ByteAsk", note:"YC F26", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6ae617a918a64b94382194aa/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsV', src:'gumlet:6a8c444ec427de134538b74b', shape:'tall', title:"Ankur", note:"Founder short", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444ec427de134538b74b/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsV', src:'gumlet:6a8c444e28f2c759010f3f94', shape:'tall', title:"Inflow reel", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c444e28f2c759010f3f94/thumbnail-1-0.png?format=auto&w=640'},
+  {cat:'shortsV', src:'gumlet:6a8c48cfc427de134538d38b', shape:'tall', title:"Founder short", note:"Short form", thumb:'https://video.gumlet.io/6a8968dcc26d1274712ab8aa/6a8c48cfc427de134538d38b/thumbnail-1-0.png?format=auto&w=640'}
 ];
 </script>
 <script src="showcase.js"></script>

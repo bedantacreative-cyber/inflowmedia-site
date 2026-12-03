@@ -8,9 +8,9 @@
   const cats = CATEGORIES.filter(c => VIDEOS.some(v => v.cat === c.id));
 
   /* Header counts */
-  const tall = VIDEOS.filter(v => v.shape === 'tall').length;
+  const short = VIDEOS.filter(v => v.cat.startsWith('shorts')).length;
   document.getElementById('cnt').innerHTML =
-    `<span><b>${VIDEOS.length}</b>videos</span><span><b>${cats.length}</b>categories</span><span><b>${tall}</b>short form</span>`;
+    `<span><b>${VIDEOS.length}</b>videos</span><span><b>${cats.length}</b>categories</span><span><b>${short}</b>short form</span>`;
 
   /* Sections and cards */
   let order = [];
